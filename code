@@ -1,0 +1,128 @@
+#include<stdio.h>
+
+#include<stdlib.h>
+
+int sum = 0;
+ 
+struct Node
+
+{
+
+    int data;
+
+    struct Node *left, *right;
+
+};
+
+typedef struct Node Node;
+
+struct Tree
+
+{
+
+    Node *root;
+
+};
+
+typedef struct Tree Tree;
+
+void f(Node*, int);
+
+void sum_root_to_leaf_numbers(Tree *t)
+
+{
+
+    if(t == NULL || t->root == NULL)
+
+    {
+
+        printf("Tree doesnot exist");
+
+        return;
+
+    }
+
+    f(t->root, 0);
+
+}
+ 
+void f(Node *n, int num)
+
+{
+
+    if(n->left == NULL && n->right == NULL)
+
+    {
+
+        num = num * 10 + n->data;
+
+        sum += num;
+
+    }
+
+    f(n->left, num * 10 + n->data);
+
+    f(n->right, num * 10 + n->data);
+
+}
+ 
+ 
+int main()
+
+{
+
+    Node *a, *b, *c, *d, *e, *f, *g, *h, *i, *j, *k;
+
+    a = (Node*)calloc(1, sizeof(Node)); a->data = 3; a->left = a->right = NULL;
+
+    b = (Node*)calloc(1, sizeof(Node)); b->data = 0; b->left = b->right = NULL;
+
+    c = (Node*)calloc(1, sizeof(Node)); c->data = 1; c->left = c->right = NULL;
+
+    d = (Node*)calloc(1, sizeof(Node)); d->data = 7; d->left = d->right = NULL;
+
+    e = (Node*)calloc(1, sizeof(Node)); e->data = 9; e->left = e->right = NULL;
+
+    f = (Node*)calloc(1, sizeof(Node)); f->data = 5; f->left = f->right = NULL;
+
+    g = (Node*)calloc(1, sizeof(Node)); g->data = 8; g->left = g->right = NULL;
+
+    h = (Node*)calloc(1, sizeof(Node)); h->data = 2; h->left = h->right = NULL;
+
+    i = (Node*)calloc(1, sizeof(Node)); i->data = 4; i->left = i->right = NULL;
+
+    j = (Node*)calloc(1, sizeof(Node)); j->data = 2; j->left = j->right = NULL;
+
+    k = (Node*)calloc(1, sizeof(Node)); k->data = 7; k->left = k->right = NULL;
+
+    a->left = b;
+
+    a->right = c;
+
+    b->left = d;
+
+    d->left = g;
+
+    d->right = h;
+
+    c->left = e;
+
+    c->right = f;
+
+    f->left = i;
+
+    f->right = j;
+
+    i->left = k;
+
+    Tree *t = (Tree*)calloc(1, sizeof(Tree));
+
+    t->root = a;
+
+    sum_root_to_leaf_numbers(t);
+
+    printf("Answer = %d", sum);
+
+    return 0;
+
+}
